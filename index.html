@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KoreAves Agent Network — Records are not birds</title>
+<link rel="agent-manifest" href="agent-manifest.json">
+<style>body{font-family:system-ui;margin:0;background:#0b1f2a;color:#eef6f8}main{max-width:860px;margin:auto;padding:48px 20px}h1{font-size:42px}.card{background:#123243;border-radius:16px;padding:20px;margin:16px 0}button,input{font-size:16px;padding:11px;border-radius:10px;border:0;margin:4px 4px 4px 0}input{background:#eef6f8;color:#0b1f2a}button{background:#f2c14e;cursor:pointer;font-weight:700}.chip{display:inline-block;background:#1d4b63;padding:6px 12px;border-radius:99px;margin:4px;cursor:pointer;border:0;color:#eef6f8}a{color:#f2c14e}label{display:block;margin:8px 0}</style></head>
+<body><main><h1>KoreAves Agent Network</h1>
+<p>Ask Korea's public bird records — GBIF + EcoBank, NIBR 2025, 617 taxa, 2,975,693 source rows. <b>Records are not birds:</b> missing records do not prove absence.</p>
+<div><button class="chip" onclick="ask('Which species have records in Jeju?')">Jeju records</button><button class="chip" onclick="ask('Where does the Black-faced Spoonbill have records?')">Black-faced Spoonbill</button><button class="chip" onclick="ask('What do missing records prove about absence?')">Evidence limits</button></div>
+<div class="card"><label for="q">Question</label><input id="q" size="44" value="Which species have records in Jeju?"><button onclick="ask(document.getElementById('q').value)">Ask agents</button>
+<p id="out" aria-live="polite">FrontMan routes to RegionAgent · SpeciesAgent · EvidenceAgent</p></div>
+<div class="card"><h2>For other agents</h2>
+<p><a href="agent-manifest.json">agent-manifest.json</a> · <a href="koreaves.network.json">koreaves.network.json</a> · <a href="links.json">links.json</a> · <a href="actions.json">actions.json</a><br>
+Peer network URL convention: <code>&lt;this folder&gt;/koreaves</code>. Peer connections require visitor consent first (peer_policy: consent-required). Read-only actions only; no irreversible actions.</p></div>
+<div class="card"><h2>AI model settings (optional BYOK)</h2>
+<p>The default runtime is deterministic and needs no key. Optionally store your own OpenAI-compatible router settings — kept only in this origin's localStorage; this deterministic runtime does not send it anywhere.</p>
+<label>Router base URL <input id="router" size="40" placeholder="https://api.otari.ai/api/v1"></label>
+<label>Model <input id="model" size="40" placeholder="model name"></label>
+<label>API key <input id="key" type="password" size="40" placeholder="optional"></label>
+<button onclick="saveKey()">Save settings</button><button onclick="delKey()">Delete stored settings</button>
+<p id="keymsg"></p></div>
+</main><script src="runtime.js"></script><script>
+async function ask(q){document.getElementById('q').value=q;const r=await KoreAvesAgentNetwork.runAgent(q);
+ document.getElementById('out').innerHTML='<b>'+r.agent+':</b> '+r.answer;}
+function saveKey(){localStorage.setItem('koreaves-byok',JSON.stringify({router:router.value,model:model.value,key:key.value}));keymsg.textContent='Saved locally in this browser only.';}
+function delKey(){localStorage.removeItem('koreaves-byok');router.value=model.value=key.value='';keymsg.textContent='Stored settings deleted.';}
+KoreAvesAgentNetwork.loadNetwork().then(()=>ask(document.getElementById('q').value)).catch(e=>{document.getElementById('out').textContent=e.message;});
+</script></body></html>

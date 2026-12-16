@@ -1,0 +1,50 @@
+{
+  "actions": [
+    {
+      "name": "region_records",
+      "description": "Species with qualifying records in a Korean administrative region",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "region"
+        ]
+      }
+    },
+    {
+      "name": "species_regions",
+      "description": "Regions where a species has qualifying records",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "species": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "species"
+        ]
+      }
+    },
+    {
+      "name": "evidence_limits",
+      "description": "Explain what records do and do not prove",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "policy": {
+    "consent_required_for_peer_connections": true,
+    "external_origins": [],
+    "irreversible_actions": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "brand": {
+    "name": "KoreAves",
+    "homepage": "https://koreaves.com",
+    "description": "Evidence-bounded agents over Korea's public bird records (GBIF + EcoBank, NIBR 2025 list, 617 taxa, 2,975,693 normalized source rows). Records are not birds."
+  },
+  "version": "0.2.0",
+  "spec": "Worldwide Agentic Web MVP Profile 0.3 (2026-11-18)",
+  "networks": [
+    {
+      "name": "koreaves",
+      "front_man": "FrontMan",
+      "hocon": "koreaves.network.json",
+      "definition": "koreaves.network.json",
+      "interface": "index.html",
+      "runtime": "runtime.js",
+      "capabilities": [
+        "region_species_records",
+        "species_record_regions",
+        "evidence_limits"
+      ]
+    }
+  ],
+  "llm_router": {
+    "mode": "deterministic-default",
+    "note": "Default runtime answers deterministically in-browser with no LLM key. Optional BYOK: visitor may enter an OpenAI-compatible router base URL, model and key in the interface; stored only in this origin's localStorage and deletable in the interface; the deterministic default runtime does not send it anywhere.",
+    "byok": {
+      "router_base_url": "",
+      "model": "",
+      "key_storage": "localStorage (this origin only)"
+    }
+  },
+  "allowed_peers": [],
+  "peer_policy": "consent-required",
+  "actions": {
+    "agentTools": [
+      {
+        "name": "region_records",
+        "description": "Species with qualifying records in a Korean administrative region",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "region": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "region"
+          ]
+        }
+      },
+      {
+        "name": "species_regions",
+        "description": "Regions where a species has qualifying records",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "species": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "species"
+          ]
+        }
+      },
+      {
+        "name": "evidence_limits",
+        "description": "Explain what records do and do not prove",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    ]
+  },
+  "links": "links.json"
+}
